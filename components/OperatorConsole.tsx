@@ -26,6 +26,12 @@ export function OperatorConsole() {
   const [controlsUnlocked, setControlsUnlocked] = useState(false);
   const [isSigning, setIsSigning] = useState(false);
 
+  const bountyUsdc = 0.5;
+  const [myTasksSolved, setMyTasksSolved] = useState(1);
+  const [myEarnedUsdc, setMyEarnedUsdc] = useState(0.5);
+  const [platformRobotsRescued, setPlatformRobotsRescued] = useState(8492);
+  const [platformPaidUsdc, setPlatformPaidUsdc] = useState(42100);
+
   const [logs, setLogs] = useState<LogLine[]>(() => [
     { ts: nowTs(), msg: "System ready. Waiting for telemetry...", type: "info" },
   ]);
@@ -96,6 +102,8 @@ export function OperatorConsole() {
       setModal("PAYMENT_ACCEPTED");
       setControlsUnlocked(true);
       setLastUpdate(nowTs());
+      setMyEarnedUsdc((v) => +(v + bountyUsdc).toFixed(2));
+      setPlatformPaidUsdc((v) => +(v + bountyUsdc).toFixed(2));
       pushLog("Payment Accepted", "success");
     }, 1200);
   }
@@ -109,6 +117,10 @@ export function OperatorConsole() {
   function onResetRobot() {
     pushLog("POST /assist/reset", "info");
     window.setTimeout(() => {
+      if (controlsUnlocked) {
+        setMyTasksSolved((v) => v + 1);
+        setPlatformRobotsRescued((v) => v + 1);
+      }
       transitionToActive();
     }, 800);
   }
@@ -323,7 +335,7 @@ export function OperatorConsole() {
                 <div className="price-display">
                   <span className="modal-desc">Bounty</span>
                   <span className="price-val" style={{ color: "#10b981" }}>
-                    0.50 USDC
+                    {bountyUsdc.toFixed(2)} USDC
                   </span>
                 </div>
                 <button className="btn-premium btn-primary" onClick={onHelpRobot}>
@@ -361,7 +373,7 @@ export function OperatorConsole() {
                 </div>
 
                 <button className="btn-premium btn-primary" onClick={onSign} disabled={isSigning}>
-                  {isSigning ? "Signing..." : "Sign & Pay 0.50 USDC"}
+                  {isSigning ? "Signing..." : `Sign & Pay ${bountyUsdc.toFixed(2)} USDC`}
                 </button>
               </div>
 
@@ -384,7 +396,11 @@ export function OperatorConsole() {
             </div>
 
             <div className="controls-deck">
-              <button className={`btn-premium ${!controlsUnlocked?'btn-ghost':'btn-primary'} w-[200px]`} onClick={onResetRobot} disabled={!controlsUnlocked}>
+              <button
+                className={`btn-premium ${!controlsUnlocked ? "btn-ghost" : "btn-primary"} w-[200px]`}
+                onClick={onResetRobot}
+                disabled={!controlsUnlocked}
+              >
                 <svg className="icon-svg">
                   <use href="#icon-reset-v2" />
                 </svg>
@@ -410,12 +426,13 @@ export function OperatorConsole() {
                 <div className="stat-grid-2x2">
                   <div className="stat-block">
                     <span className="stat-label">Tasks Solved</span>
-                    <span className="stat-value-lg">1</span>
+                    <span className="stat-value-lg">{myTasksSolved}</span>
                   </div>
                   <div className="stat-block">
                     <span className="stat-label">Earned</span>
                     <span className="stat-value-lg stat-value-highlight">
-                      0.50<span className="stat-unit">USDC</span>
+                      {myEarnedUsdc.toFixed(2)}
+                      <span className="stat-unit">USDC</span>
                     </span>
                   </div>
                 </div>
@@ -427,13 +444,14 @@ export function OperatorConsole() {
                   <div className="stat-block">
                     <span className="stat-label">Total Robots </span>
                     <span className="stat-label">Rescued</span>
-                    <span className="stat-value-lg">8,492</span>
+                    <span className="stat-value-lg">{platformRobotsRescued.toLocaleString()}</span>
                   </div>
                   <div className="stat-block">
                     <span className="stat-label">Total Paid </span>
                     <span className="stat-label">(USDC)</span>
                     <span className="stat-value-lg">
-                      42.1<span className="stat-unit">kUSDC</span>
+                      {(platformPaidUsdc / 1000).toFixed(1)}
+                      <span className="stat-unit">kUSDC</span>
                     </span>
                   </div>
                 </div>
