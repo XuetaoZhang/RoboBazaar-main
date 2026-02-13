@@ -368,7 +368,7 @@ export function OperatorConsole() {
             </div>
 
             <div className="controls-deck">
-              <button className="btn-premium btn-ghost" onClick={onResetRobot} disabled={!controlsUnlocked}>
+              <button className={`btn-premium ${!controlsUnlocked?'btn-ghost':'btn-primary'} w-[200px]`} onClick={onResetRobot} disabled={!controlsUnlocked}>
                 <svg className="icon-svg">
                   <use href="#icon-reset-v2" />
                 </svg>
