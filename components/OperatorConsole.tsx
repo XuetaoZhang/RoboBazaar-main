@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Header } from "@/components/Header";
 
 type RobotFailureType = "none" | "stuck" | "drop" | "grasp_failed";
@@ -15,6 +15,7 @@ function nowTs() {
 }
 
 export function OperatorConsole() {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const [robotId] = useState("01");
   const [status, setStatus] = useState<RobotStatus>("ROBOT_ACTIVE");
   const [failureType, setFailureType] = useState<RobotFailureType>("none");
@@ -64,6 +65,21 @@ export function OperatorConsole() {
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+
+    if (status === "WAITING_FOR_HELP") {
+      el.pause();
+      return;
+    }
+
+    const p = el.play();
+    if (p && typeof (p as Promise<void>).catch === "function") {
+      (p as Promise<void>).catch(() => {});
+    }
+  }, [status]);
 
   function onHelpRobot() {
     setModal("PAYMENT_REQUIRED");
@@ -281,7 +297,7 @@ export function OperatorConsole() {
 
           <div className="card video-card">
             <div className="video-wrapper">
-              <video autoPlay muted loop playsInline>
+              <video ref={videoRef} autoPlay muted loop playsInline>
                 <source src="/assets/52aff143030c7066a01470f13fe12a54.mp4" type="video/mp4" />
               </video>
 
@@ -450,4 +466,3 @@ export function OperatorConsole() {
     </div>
   );
 }
-
