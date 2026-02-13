@@ -1,12 +1,9 @@
 "use client"
 
-import { Header } from "@/components/Header"
+import { OperatorConsole } from "@/components/OperatorConsole"
 
 export default function Home() {
   return (
-    <div className="flex h-screen items-center justify-center">
-      <Header />
-
-    </div>
+    <OperatorConsole />
   )
 }

@@ -2,42 +2,60 @@
 
 import { ConnectButton } from '@rainbow-me/rainbowkit';
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
 import { ThemeToggle } from './ThemeToggle';
 
 
 export function Header() {
-    const [isScrolled, setIsScrolled] = useState(false);
-
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 10);
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
     return (
-        <header
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
-                ? 'bg-black/80 backdrop-blur-md border-b border-white/10 py-3'
-                : 'bg-transparent py-5'
-                }`}
-        >
-            <div className="container mx-auto px-4 flex items-center justify-between">
-                <Link href="/" className="flex items-center gap-2 group">
-                    <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-lg group-hover:shadow-blue-500/50 transition-all">
-                        R
-                    </div>
-                    <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
-                        RoboBazaar
-                    </span>
-                </Link>
+        <header className="header">
+            <Link href="/" className="logo" aria-label="RoboBazaar Home">
+                <img src="/assets/logo-v2.svg" alt="RoboBazaar" style={{ height: 42, display: 'block' }} />
+            </Link>
 
-                <div className="flex items-center gap-4">
-                    <ConnectButton showBalance={false} label="Connect Wallet" />
-                    <ThemeToggle />
-                </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <ConnectButton.Custom>
+                    {({ account, chain, mounted, openAccountModal, openChainModal, openConnectModal }) => {
+                        const ready = mounted;
+                        const connected = ready && account && chain;
+
+                        if (!ready) {
+                            return (
+                                <button className="btn-premium btn-ghost" style={{ height: 36, padding: '0 14px' }} disabled>
+                                    Connect
+                                </button>
+                            );
+                        }
+
+                        if (!connected) {
+                            return (
+                                <button
+                                    className="btn-premium btn-primary"
+                                    style={{ height: 36, padding: '0 14px' }}
+                                    onClick={openConnectModal}
+                                    type="button"
+                                >
+                                    Connect Wallet
+                                </button>
+                            );
+                        }
+
+                        return (
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                                <button className="tag" type="button" onClick={openChainModal}>
+                                    <svg className="icon-svg" aria-hidden="true">
+                                        <use href="#icon-wallet-v2" />
+                                    </svg>
+                                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>{chain.name}</span>
+                                </button>
+                                <button className="tag" type="button" onClick={openAccountModal}>
+                                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>{account.displayName}</span>
+                                </button>
+                            </div>
+                        );
+                    }}
+                </ConnectButton.Custom>
+
+                <ThemeToggle />
             </div>
         </header>
     );
