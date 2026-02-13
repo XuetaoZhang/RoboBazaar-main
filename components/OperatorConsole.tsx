@@ -425,11 +425,13 @@ export function OperatorConsole() {
                 <div className="metrics-header">Platform Metrics</div>
                 <div className="stat-grid-2x2">
                   <div className="stat-block">
-                    <span className="stat-label">Total Robots Rescued</span>
+                    <span className="stat-label">Total Robots </span>
+                    <span className="stat-label">Rescued</span>
                     <span className="stat-value-lg">8,492</span>
                   </div>
                   <div className="stat-block">
-                    <span className="stat-label">Total Paid (USDC)</span>
+                    <span className="stat-label">Total Paid </span>
+                    <span className="stat-label">(USDC)</span>
                     <span className="stat-value-lg">
                       42.1<span className="stat-unit">kUSDC</span>
                     </span>

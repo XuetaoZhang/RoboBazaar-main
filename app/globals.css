@@ -116,6 +116,7 @@ body {
   flex-direction: column;
   gap: 16px;
   min-width: 0;
+  min-height: 0;
 }
 
 .rb-console .col-data {
@@ -123,6 +124,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-height: 0;
 }
 
 .rb-console .card {
@@ -270,6 +272,7 @@ body {
   justify-content: center;
   align-items: center;
   overflow: hidden;
+  min-height: 0;
 }
 
 .rb-console video {
@@ -321,6 +324,30 @@ body {
   display: flex;
   gap: 12px;
   flex-shrink: 0;
+}
+
+@media (max-height: 820px) {
+  .rb-console .app-container {
+    height: 100vh;
+    padding: 14px 28px;
+    gap: 14px;
+  }
+
+  .rb-console .status-banner {
+    padding: 12px 16px;
+  }
+
+  .rb-console .status-value {
+    font-size: 14px;
+  }
+
+  .rb-console video {
+    max-height: 46vh;
+  }
+
+  .rb-console .controls-deck {
+    padding: 12px;
+  }
 }
 
 .rb-console .btn-premium {
@@ -516,6 +543,8 @@ body {
 .rb-console .stat-label {
   font-size: 12px;
   color: var(--color-text-muted);
+  min-height: 32px;
+  line-height: 1.2;
 }
 
 .rb-console .stat-value-lg {
@@ -524,6 +553,9 @@ body {
   font-weight: 600;
   color: #fff;
   line-height: 1.2;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
 }
 
 .rb-console .stat-unit {
